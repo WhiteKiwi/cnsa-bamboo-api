@@ -8,12 +8,10 @@ jobs:
   ci:
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v2
-
-      # Build migrations
+      - uses: actions/checkout@0717577d45739eb3c851188b29f50ed6c0b2194e # v2.8.0 · Build migrations
       - name: Cache migrations
         id: migration-cache
-        uses: actions/cache@v2
+        uses: actions/cache@8492260343ad570701412c2f464a5877dc76bace # v2
         env:
           cache-name: cache-migrations
         with:
@@ -29,7 +27,7 @@ jobs:
         run: |
           yarn run test:cov
       - name: Upload coverage to Codecov
-        uses: codecov/codecov-action@v1
+        uses: codecov/codecov-action@29386c70ef20e286228c72b668a06fd0e8399192 # v1.5.2
         with:
           token: ${{ secrets.CODECOV_TOKEN }}
       - name: Test(e2e)
